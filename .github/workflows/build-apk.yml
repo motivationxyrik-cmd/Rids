@@ -102,12 +102,52 @@ jobs:
             echo "Wrapper jar missing; using Gradle 9.3.1 from setup-gradle"
             gradle :app:assembleDebug --no-daemon --stacktrace
           fi
-          ls -lh app/build/outputs/apk/debug/
+
+      - name: Align (16KB) and Sign APK with v1 + v2 + v3 schemes
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BT_DIR="$(ls -d "$SDK_DIR"/build-tools/* 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$BT_DIR" ]; then
+            echo "::error::No Android build-tools found in $SDK_DIR/build-tools"
+            exit 1
+          fi
+          echo "Using build-tools: $BT_DIR"
+          RAW_APK="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' | head -n 1)"
+          if [ -z "$RAW_APK" ]; then
+            echo "::error::No APK found in app/build/outputs/apk/debug"
+            exit 1
+          fi
+
+          mkdir -p dist
+          ALIGNED_APK="dist/CareerPilot-aligned.apk"
+          FINAL_APK="dist/CareerPilot.apk"
+
+          "$BT_DIR/zipalign" -P 16 -f 4 "$RAW_APK" "$ALIGNED_APK"
+          "$BT_DIR/apksigner" sign \
+            --ks debug.keystore \
+            --ks-key-alias androiddebugkey \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --min-sdk-version 24 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --v4-signing-enabled false \
+            --out "$FINAL_APK" \
+            "$ALIGNED_APK"
+          rm -f "$ALIGNED_APK"
+
+          echo "=== Verifying Signature ==="
+          "$BT_DIR/apksigner" verify --verbose "$FINAL_APK"
+          echo "=== Checking 16KB Page Alignment ==="
+          "$BT_DIR/zipalign" -c -P 16 4 "$FINAL_APK"
+          echo "=== Output File ==="
+          ls -lh "$FINAL_APK"
 
       - name: Upload APK artifact (ZIP download)
         uses: actions/upload-artifact@v4
         with:
-          name: CareerPilot-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: CareerPilot-APK
+          path: dist/CareerPilot.apk
           if-no-files-found: error
           retention-days: 30

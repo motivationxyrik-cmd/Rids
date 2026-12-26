@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">CareerPilot</string>
+    <string name="widget_description">Track job applications and launch CareerPilot tools directly from your home screen.</string>
+    <string name="shortcut_add_job_short">Add Job</string>
+    <string name="shortcut_add_job_long">Log a new job application</string>
+    <string name="shortcut_tailor_short">Tailor Resume</string>
+    <string name="shortcut_tailor_long">Open AI Resume Tailor</string>
+    <string name="shortcut_interview_short">Interview Prep</string>
+    <string name="shortcut_interview_long">Practice interview questions</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_jobs">Jobs</string>
+    <string name="nav_tailor">Resume</string>
+    <string name="nav_interview">Interview</string>
+    <string name="nav_hub">Hub</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_job"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_add_job_short"
+        android:shortcutLongLabel="@string/shortcut_add_job_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.aistudio.careerpilot.qmxvkp"
+            android:targetClass="com.example.MainActivity">
+            <extra android:name="route" android:value="jobs_add" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="tailor_resume"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_tailor_short"
+        android:shortcutLongLabel="@string/shortcut_tailor_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.aistudio.careerpilot.qmxvkp"
+            android:targetClass="com.example.MainActivity">
+            <extra android:name="route" android:value="resume" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="interview_prep"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_interview_short"
+        android:shortcutLongLabel="@string/shortcut_interview_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.aistudio.careerpilot.qmxvkp"
+            android:targetClass="com.example.MainActivity">
+            <extra android:name="route" android:value="interview" />
+        </intent>
+    </shortcut>
+</shortcuts>
